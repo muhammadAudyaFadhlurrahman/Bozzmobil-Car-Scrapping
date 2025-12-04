@@ -20,7 +20,7 @@ options.add_argument("--start-maximized")
 driver = webdriver.Chrome(options=options)
 wait = WebDriverWait(driver, 10)
 
-url = "https://www.olx.co.id/jakarta-selatan_g4000030/mobil-bekas_c198/q-sienta-V-2017"
+url = "https://www.olx.co.id/jakarta-selatan_g4000030/mobil-bekas_c198/q-bmw-320i-sport-2016"
 driver.get(url)
 time.sleep(3)
 
@@ -101,6 +101,7 @@ for idx, item in enumerate(items):
     except:
         km = ""
 
+
     # ---- buka halaman detail TANPA membuat tab baru ----
     driver.execute_script("window.open(arguments[0], '_blank');", link)
     driver.switch_to.window(driver.window_handles[1])
@@ -132,7 +133,7 @@ for idx, item in enumerate(items):
 #   SIMPAN EXCEL
 # ========================================
 df = pd.DataFrame(data)
-df.to_excel("olx_sienta_V_2017_full.xlsx", index=False)
+df.to_excel("olx_bmw_320i_sport_2016_full.xlsx", index=False)
 
 driver.quit()
 print("Scraping selesai. Total:", len(data))
