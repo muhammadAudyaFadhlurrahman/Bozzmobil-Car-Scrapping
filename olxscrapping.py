@@ -20,7 +20,7 @@ options.add_argument("--start-maximized")
 driver = webdriver.Chrome(options=options)
 wait = WebDriverWait(driver, 10)
 
-url = "https://www.olx.co.id/jakarta-selatan_g4000030/mobil-bekas_c198/q-bmw-320i-sport-2016"
+url = "https://www.olx.co.id/jakarta-selatan_g4000030/mobil-bekas_c198/q-ayla-r-2021"
 driver.get(url)
 time.sleep(3)
 
@@ -101,6 +101,11 @@ for idx, item in enumerate(items):
     except:
         km = ""
 
+    try:
+        transmission = item.find_element(By.CSS_SELECTOR, '[data-aut-id="itemAttribute_transmission"]').text
+    except:
+        transmission = ""
+
 
     # ---- buka halaman detail TANPA membuat tab baru ----
     driver.execute_script("window.open(arguments[0], '_blank');", link)
@@ -115,6 +120,12 @@ for idx, item in enumerate(items):
         except:
             km = ""
 
+    if transmission == "":
+        try:
+            transmission = driver.find_element(By.CSS_SELECTOR,'h2[data-aut-id="itemAttribute_transmission"]').text
+        except:
+            transmission =""
+
     # tutup tab detail
     driver.close()
     driver.switch_to.window(main_tab)
@@ -125,6 +136,7 @@ for idx, item in enumerate(items):
         "Harga": price,
         "Lokasi": location,
         "KM": km,
+        "Transmisi": transmission,
         "Deskripsi": description,
         "Link": link,
     })
@@ -133,7 +145,7 @@ for idx, item in enumerate(items):
 #   SIMPAN EXCEL
 # ========================================
 df = pd.DataFrame(data)
-df.to_excel("olx_bmw_320i_sport_2016_full.xlsx", index=False)
+df.to_excel("olx_Ayla_R_2021_full.xlsx", index=False)
 
 driver.quit()
 print("Scraping selesai. Total:", len(data))
